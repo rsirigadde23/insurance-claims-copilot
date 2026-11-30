@@ -56,7 +56,7 @@ Streamlit Dashboard
 - ✅ PDF Analysis
 - ✅ Structured JSON Output
 - ✅ Pydantic Validation
-- 🔄 Chunking
-- ⏳ Embeddings
+- ✅ Chunking
+- 🔄 Embeddings
 - ⏳ Vector Database (ChromaDB)
 - ⏳ RAG (Retrieval-Augmented Generation)
