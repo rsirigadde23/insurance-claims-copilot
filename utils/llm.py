@@ -125,6 +125,7 @@ def summarize_policy(text):
         ],
         temperature=0.1,
         response_format={"type": "json_object"},  # remove if your provider rejects it
+        max_tokens=4000
     )
     return response.choices[0].message.content
 
