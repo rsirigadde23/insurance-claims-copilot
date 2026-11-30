@@ -1,7 +1,7 @@
 import streamlit as st
 from utils.pdf_parser import extract_text
 from utils.llm import summarize_policy
-
+from utils.chunking import create_chunks
 from pydantic import BaseModel
 from typing import List
 import json
@@ -45,6 +45,17 @@ uploaded_file = st.file_uploader(
 if uploaded_file:
     st.success("Document uploaded successfully")
     text = extract_text(uploaded_file)
+    chunks = create_chunks(text)
+    st.subheader("Chunk Information")
+    col1, col2 = st.columns(2)
+    col1.metric("Total Characters", len(text))
+    col2.metric("Number of Chunks", len(chunks))
+
+    with st.expander("Preview Chunks"):
+        for i, chunk in enumerate(chunks[:3]):
+            st.write(f"### Chunk {i+1}")
+            st.text(chunk[:1000])
+
     if st.button("Analyze Document"):
         with st.spinner("Analyzing document..."):
             summary = summarize_policy(text)
