@@ -7,6 +7,7 @@ from utils.pdf_parser import extract_text
 from utils.chunking import create_chunks
 from utils.embeddings import generate_emebeddings
 from utils.llm import summarize_policy
+from utils.vector_store import create_vector_store
 
 
 # ========================================
@@ -64,27 +65,19 @@ if uploaded_file:
 
     st.success("Document uploaded successfully")
 
-    # ========================================
     # Text Extraction
-    # ========================================
 
     text = extract_text(uploaded_file)
 
-    # ========================================
     # Chunking
-    # ========================================
 
     chunks = create_chunks(text)
 
-    # ========================================
     # Embeddings
-    # ========================================
 
     embeddings = generate_emebeddings(chunks)
 
-    # ========================================
     # Chunk Statistics
-    # ========================================
 
     st.header("📊 Chunk Statistics")
 
@@ -105,9 +98,7 @@ if uploaded_file:
         len(embeddings[0])
     )
 
-    # ========================================
     # Chunk Preview
-    # ========================================
 
     with st.expander("🔍 Preview Chunks"):
 
@@ -121,9 +112,7 @@ if uploaded_file:
 
             st.text(chunk[:1000])
 
-    # ========================================
     # Embedding Preview
-    # ========================================
 
     with st.expander("🧠 Sample Embedding"):
 
@@ -138,10 +127,16 @@ if uploaded_file:
         st.write(
             f"Total Embeddings Generated: {len(embeddings)}"
         )
-
-    # ========================================
+    #ChromaDB
+    collection = create_vector_store(
+    chunks,
+    embeddings
+)
+    st.write(
+    "Documents Stored:",
+    collection.count()
+)
     # Policy Analysis
-    # ========================================
 
     if st.button("Analyze Document"):
 
@@ -169,10 +164,8 @@ if uploaded_file:
 
                 st.stop()
 
-        # ========================================
-        # Policy Overview
-        # ========================================
-
+            # Policy Overview
+    
         if data.get("policy_overview"):
 
             po = data["policy_overview"]
@@ -223,10 +216,8 @@ if uploaded_file:
 
                     st.write("•", insured)
 
-        # ========================================
-        # Coverage Summary
-        # ========================================
-
+            # Coverage Summary
+    
         if data.get("coverage_summary"):
 
             st.header("🛡 Coverage Summary")
@@ -249,10 +240,8 @@ if uploaded_file:
                         f"**Premium:** {coverage.get('premium','Not stated')}"
                     )
 
-        # ========================================
-        # Raw Response
-        # ========================================
-
+            # Raw Response
+    
         with st.expander("🔍 Raw AI Response"):
 
             try:

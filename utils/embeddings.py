@@ -11,6 +11,6 @@ def load_model():
 )
 
 def generate_emebeddings(chunks):
-    model = load_model
+    model = load_model()
     return model.encode(chunks)
     #print("Embedding Time",time.time()-start)
