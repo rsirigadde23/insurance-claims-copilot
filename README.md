@@ -57,6 +57,6 @@ Streamlit Dashboard
 - ✅ Structured JSON Output
 - ✅ Pydantic Validation
 - ✅ Chunking
-- 🔄 Embeddings
-- ⏳ Vector Database (ChromaDB)
+- ✅ Embeddings
+- 🔄 Vector Database (ChromaDB)
 - ⏳ RAG (Retrieval-Augmented Generation)
