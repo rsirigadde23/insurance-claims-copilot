@@ -8,6 +8,7 @@ from utils.chunking import create_chunks
 from utils.embeddings import generate_emebeddings
 from utils.llm import summarize_policy
 from utils.vector_store import create_vector_store
+from utils.retriever import retrieve_chunks
 
 
 # ========================================
@@ -76,6 +77,12 @@ if uploaded_file:
     # Embeddings
 
     embeddings = generate_emebeddings(chunks)
+    
+
+    collection = create_vector_store(
+        chunks,
+        embeddings
+    )
 
     # Chunk Statistics
 
@@ -127,6 +134,7 @@ if uploaded_file:
         st.write(
             f"Total Embeddings Generated: {len(embeddings)}"
         )
+        
     #ChromaDB
     collection = create_vector_store(
     chunks,
@@ -136,6 +144,36 @@ if uploaded_file:
     "Documents Stored:",
     collection.count()
 )
+    
+    # ========================================
+# Semantic Search
+# ========================================
+
+st.header("🔎 Semantic Search")
+
+question = st.text_input(
+    "Ask a question about the policy"
+)
+
+if st.button("Search Policy"):
+
+    results = retrieve_chunks(
+        collection,
+        question
+    )
+
+    st.subheader(
+        "Most Relevant Chunks"
+    )
+
+    documents = results["documents"][0]
+
+    for i, doc in enumerate(documents):
+
+        with st.expander(
+            f"Retrieved Chunk {i+1}"
+        ):
+            st.write(doc)
     # Policy Analysis
 
     if st.button("Analyze Document"):
